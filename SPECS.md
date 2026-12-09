@@ -106,7 +106,7 @@ BootReceiver → MonitoringSwitch on reboot / reinstall
 - System screens open inside AppTime's task, so back returns to it. Exception, MIUI 14: switching autostart **off** makes the security center force-stop AppTime (no activity, no services, no broadcasts until reopened); switching it on does not
 - OverlayService reads single keys, never `prefs.all` (a copy of the whole store, hundreds of KB, twice a second)
 - An unmonitored app never counts in the phone's total, history included: excluded at read time, so the stored series stays whole and switching the app back on restores its past. A day spent only in unmonitored apps still counts as measured for the usual
-- Storage typing (`Long`, the `flutter.` prefix, `disabledApps` as a JSON string): CONTEXT.md § Key constraints
+- Storage typing (`FlutterSharedPreferences`, `flutter.` prefix, `Long` via `getLong()`, `disabledApps` as JSON string, 90-day auto-prune) and privacy (no network/analytics, `docs/privacy_policy.html`, PT/EN i18n): summary in `CONTEXT.md`
 
 **Overlay behavior:** immediate show/hide, hidden on unmonitored apps and (optionally) the launcher. Window alpha 0.8, tabular figures, no intensity modes. `OverlayStyle` is pill, block or tab. The pill is `FLAG_NOT_TOUCHABLE`; Bloco and Aba take the touch and are dragged, the drop saved in `flutter.overlay_drop_<style>_<app|all>[_land]_x|y` (`OverlayDropKey`; `overlay_drop_scope` picks `app` or `all`, separate drops for portrait and landscape; an app or orientation with none takes the default spot). The Aba stays on a side edge (an 8% middle band against tremor), and the window is the only source of its side.
 
